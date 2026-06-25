@@ -36,6 +36,15 @@ export default function Inventory() {
 
     useEffect(() => {
         loadInventory();
+
+        // Subscribe to real-time updates
+        const unsubscribe = window.electronAPI.onDataUpdate((type) => {
+            if (type === 'inventory') {
+                loadInventory();
+            }
+        });
+
+        return () => unsubscribe();
     }, []);
 
     // Filter Logic with debounced search

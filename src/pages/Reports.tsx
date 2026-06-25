@@ -1,8 +1,12 @@
 import { useState, useEffect } from 'react';
-import { Download, Printer, Calendar } from 'lucide-react';
+import { Download, Printer, Calendar, Loader } from 'lucide-react';
 import SalesChart from '../components/Dashboard/SalesChart'; // Reuse
 import { exportToPDF } from '../utils/exportUtils';
+import { generateReceipt } from '../utils/receiptGenerator';
+import { toast } from 'sonner';
 
+import PrintPreviewModal from '../components/Modals/PrintPreviewModal';
+import type { SaleDetails } from '../types';
 
 export default function Reports() {
     const [activeTab, setActiveTab] = useState('sales'); // sales, inventory, profit
@@ -16,12 +20,67 @@ export default function Reports() {
     const [profitData, setProfitData] = useState<any>(null);
 
     const [loading, setLoading] = useState(false);
+    const [printingId, setPrintingId] = useState<number | null>(null);
+
+    // Modal States
+    const [isModalOpen, setIsModalOpen] = useState(false);
+    const [selectedSale, setSelectedSale] = useState<SaleDetails | null>(null);
 
     useEffect(() => {
         if (activeTab === 'sales') loadSales();
         if (activeTab === 'inventory') loadInventory();
         if (activeTab === 'profit') loadProfit();
+
+        // Subscribe to real-time updates
+        const unsubscribe = window.electronAPI.onDataUpdate((type) => {
+            if (activeTab === 'sales' && type === 'sales') loadSales();
+            if (activeTab === 'inventory' && type === 'inventory') loadInventory();
+            if (activeTab === 'profit' && type === 'sales') loadProfit();
+        });
+
+        return () => unsubscribe();
     }, [activeTab, dateRange]);
+
+    const handlePrintClick = async (saleId: number) => {
+        setPrintingId(saleId);
+        try {
+            const saleDetails = await window.electronAPI.getSaleDetails(saleId);
+            if (saleDetails) {
+                setSelectedSale(saleDetails);
+                setIsModalOpen(true);
+            } else {
+                toast.error("Failed to load sale details");
+            }
+        } catch (error) {
+            console.error("Print error:", error);
+            toast.error("Failed to generate receipt");
+        } finally {
+            setPrintingId(null);
+        }
+    };
+
+    const handleConfirmPrint = async (updatedDetails: { customer_name: string; customer_phone: string }) => {
+        if (!selectedSale) return;
+
+        try {
+            await window.electronAPI.updateSaleCustomer(selectedSale.id, updatedDetails.customer_name, updatedDetails.customer_phone);
+
+            const settings = await window.electronAPI.getSettings();
+
+            const finalSaleDetails = {
+                ...selectedSale,
+                customer_name: updatedDetails.customer_name,
+                customer_phone: updatedDetails.customer_phone
+            };
+
+            generateReceipt(finalSaleDetails, settings);
+            toast.success("Receipt generated & details updated");
+            setIsModalOpen(false);
+        } catch (error: any) {
+            console.error("Print error:", error);
+            toast.error("Failed to update/generate receipt");
+        }
+    };
 
     const loadSales = async () => {
         setLoading(true);
@@ -51,7 +110,6 @@ export default function Reports() {
         setLoading(true);
         try {
             const data = await window.electronAPI.getInventoryReport();
-            console.log("Inventory Report Data:", data); // Debug
             setInventoryData(data);
         } catch (error) {
             console.error("Failed to load inventory report:", error);
@@ -64,7 +122,6 @@ export default function Reports() {
         setLoading(true);
         try {
             const data = await window.electronAPI.getProfitReport(dateRange.start, dateRange.end);
-            console.log("Profit Report Data:", data); // Debug
             setProfitData(data);
         } catch (error) {
             console.error("Failed to load profit report:", error);
@@ -107,9 +164,7 @@ export default function Reports() {
                     <button onClick={handleExport} className="btn-primary flex items-center gap-2">
                         <Download className="w-4 h-4" /> Export PDF
                     </button>
-                    <button className="btn-secondary flex items-center gap-2">
-                        <Printer className="w-4 h-4" /> Print
-                    </button>
+                    {/* Bulk print button removed/kept as is? Removing generic print button as requested feature is per-transaction */}
                 </div>
             </header>
 
@@ -189,11 +244,12 @@ export default function Reports() {
                                         <th>Customer</th>
                                         <th>Items</th>
                                         <th>Amount</th>
+                                        <th>Action</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     {loading ? (
-                                        <tr><td colSpan={5} className="text-center py-8">Loading...</td></tr>
+                                        <tr><td colSpan={6} className="text-center py-8">Loading...</td></tr>
                                     ) : salesData.map(sale => (
                                         <tr key={sale.id}>
                                             <td className="font-mono">#{sale.id}</td>
@@ -201,10 +257,20 @@ export default function Reports() {
                                             <td className="font-medium">{sale.customer_name || 'Walk-in'}</td>
                                             <td>{sale.item_count}</td>
                                             <td className="font-bold">₹{sale.total_amount}</td>
+                                            <td>
+                                                <button
+                                                    onClick={() => handlePrintClick(sale.id)}
+                                                    disabled={printingId === sale.id}
+                                                    className="p-1 hover:bg-slate-100 rounded text-slate-600"
+                                                    title="Print Receipt"
+                                                >
+                                                    {printingId === sale.id ? <Loader className="w-4 h-4 animate-spin" /> : <Printer className="w-4 h-4" />}
+                                                </button>
+                                            </td>
                                         </tr>
                                     ))}
                                     {!loading && salesData.length === 0 && (
-                                        <tr><td colSpan={5} className="text-center py-8 text-slate-400">No sales found in this range.</td></tr>
+                                        <tr><td colSpan={6} className="text-center py-8 text-slate-400">No sales found in this range.</td></tr>
                                     )}
                                 </tbody>
                             </table>
@@ -328,6 +394,14 @@ export default function Reports() {
                     <SalesChart data={profitData.trend} />
                 </div>
             )}
+
+            <PrintPreviewModal
+                isOpen={isModalOpen}
+                onClose={() => setIsModalOpen(false)}
+                onPrint={handleConfirmPrint}
+                saleDetails={selectedSale}
+                loading={false}
+            />
         </div>
     );
 }

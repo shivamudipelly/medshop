@@ -29,6 +29,7 @@ export interface ElectronAPI {
     createSale: (saleData: { customerName: string; customerPhone: string; items: SaleItem[]; discount?: number; tax?: number; paymentMode?: string }) => Promise<{ success: boolean; saleId: number }>;
     getDashboardStats: () => Promise<{ totalMedicines: number; lowStock: number; outOfStock: number; todaySales: number; todaySalesCount: number }>;
     getRecentSales: () => Promise<any[]>;
+    getAllSales: () => Promise<any[]>;
     getSalesByDateRange: (startDate: string, endDate: string) => Promise<any[]>;
     getSettings: () => Promise<any[]>;
     saveSetting: (key: string, value: string) => Promise<any>;
@@ -38,6 +39,28 @@ export interface ElectronAPI {
     getPendingBillsCount: () => Promise<number>;
     getInventoryReport: () => Promise<any>;
     getProfitReport: (startDate: string, endDate: string) => Promise<any>;
+    getSaleDetails: (id: number) => Promise<SaleDetails | null>;
+    updateSaleCustomer: (saleId: number, name: string, phone: string) => Promise<{ success: boolean }>;
+}
+
+export interface SaleDetails {
+    id: number;
+    total_amount: number;
+    discount: number;
+    tax: number;
+    payment_mode: string;
+    sale_date: string;
+    customer_name: string;
+    customer_phone: string;
+    items: {
+        id: number;
+        medicine_name: string;
+        batch_number: string;
+        expiry_date: string;
+        quantity: number;
+        price_per_unit: number;
+        total_price: number;
+    }[];
 }
 
 export interface CartItem {

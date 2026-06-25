@@ -11,8 +11,7 @@ export default function Dashboard() {
     const [stats, setStats] = useState({
         todaySales: 0,
         monthlyRevenue: 0,
-        lowStock: 0,
-        pendingBills: 0
+        lowStock: 0
     });
     const [salesTrend, setSalesTrend] = useState<any[]>([]);
     const [recentTransactions, setRecentTransactions] = useState<any[]>([]);
@@ -20,26 +19,31 @@ export default function Dashboard() {
 
     useEffect(() => {
         loadData();
-        const interval = setInterval(loadData, 30000); // 30s refresh
-        return () => clearInterval(interval);
+
+        // Subscribe to real-time updates
+        const unsubscribe = window.electronAPI.onDataUpdate((type) => {
+            if (['sales', 'inventory'].includes(type)) {
+                loadData();
+            }
+        });
+
+        return () => unsubscribe();
     }, []);
 
     const loadData = async () => {
         try {
-            const [baseStats, monthly, top, recent, trend, pending] = await Promise.all([
+            const [baseStats, monthly, top, recent, trend] = await Promise.all([
                 window.electronAPI.getDashboardStats(),
                 window.electronAPI.getMonthlyRevenue(),
                 window.electronAPI.getTopProducts(),
                 window.electronAPI.getRecentSales(),
-                window.electronAPI.getSalesTrend(),
-                window.electronAPI.getPendingBillsCount()
+                window.electronAPI.getSalesTrend()
             ]);
 
             setStats({
                 todaySales: baseStats.todaySales || 0,
                 monthlyRevenue: monthly[0]?.total || 0,
-                lowStock: baseStats.lowStock || 0,
-                pendingBills: pending || 0
+                lowStock: baseStats.lowStock || 0
             });
             setTopProducts(top || []);
             setRecentTransactions(recent?.slice(0, 5) || []);
@@ -67,7 +71,7 @@ export default function Dashboard() {
             </div>
 
             {/* Stats Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <StatsCard
                     title="Today's Sales"
                     value={`₹${stats.todaySales.toLocaleString()}`}
@@ -90,12 +94,6 @@ export default function Dashboard() {
                     trend="Needs attention"
                     trendUp={false}
                 />
-                <StatsCard
-                    title="Pending Bills"
-                    value={stats.pendingBills}
-                    icon={FileClock}
-                    colorClass="text-amber-600 bg-amber-50"
-                />
             </div>
 
             {/* Chart Section */}
@@ -106,7 +104,7 @@ export default function Dashboard() {
             {/* Bottom Section */}
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 h-96">
                 <TopSellingProducts products={topProducts} />
-                <RecentTransactions transactions={recentTransactions} />
+                <RecentTransactions transactions={recentTransactions} onUpdate={loadData} />
             </div>
         </div>
     );

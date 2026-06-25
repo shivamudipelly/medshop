@@ -13,7 +13,7 @@ export default function InventoryTable({ medicines, onEdit, onAddBatch, onDelete
             <table className="w-full text-left border-collapse">
                 <thead className="sticky top-0 bg-gray-50 z-10 shadow-sm">
                     <tr>
-                        {['ID', 'Medicine', 'Category', 'Manufacturer', 'Stock', 'Price', 'Expiry', 'Actions'].map((h) => (
+                        {['ID', 'Medicine', 'Category', 'Manufacturer', 'Stock', 'MRP', 'Price', 'Expiry', 'Actions'].map((h) => (
                             <th key={h} className="py-3 px-4 text-xs font-semibold text-gray-500 uppercase tracking-wider">{h}</th>
                         ))}
                     </tr>
@@ -46,7 +46,10 @@ export default function InventoryTable({ medicines, onEdit, onAddBatch, onDelete
                                         {isLow && <span className="text-[10px] px-1.5 py-0.5 bg-rose-100 rounded-full font-bold">LOW</span>}
                                     </div>
                                 </td>
-                                <td className="py-3 px-4 font-medium text-gray-700">₹{med.price || '0.00'}</td>
+                                <td className="py-3 px-4 text-gray-500">
+                                    <span className="line-through text-xs mr-1">₹</span>{med.mrp || '-'}
+                                </td>
+                                <td className="py-3 px-4 font-medium text-gray-700">₹{med.min_price || med.price || '0.00'}</td>
                                 <td className="py-3 px-4">
                                     <div className={`flex items-center gap-1.5 ${isExpiring ? 'text-amber-600' : 'text-gray-600'}`}>
                                         {isExpiring && <AlertCircle className="w-3 h-3" />}
@@ -95,6 +98,6 @@ export default function InventoryTable({ medicines, onEdit, onAddBatch, onDelete
                     )}
                 </tbody>
             </table>
-        </div>
+        </div >
     );
 }

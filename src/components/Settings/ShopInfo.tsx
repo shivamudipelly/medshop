@@ -38,8 +38,8 @@ export default function ShopInfo({ settings, handleChange, onSave, loading }: Sh
                 <div>
                     <label className="block text-sm font-semibold text-gray-700 mb-1">Phone Number</label>
                     <input
-                        name="phone"
-                        value={settings.phone || ''}
+                        name="shop_phone"
+                        value={settings.shop_phone || ''}
                         onChange={handleChange}
                         className="w-full p-2.5 bg-gray-50 border border-border-color rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
                         placeholder="+91 98765 43210"
@@ -60,8 +60,8 @@ export default function ShopInfo({ settings, handleChange, onSave, loading }: Sh
                 <div className="col-span-2">
                     <label className="block text-sm font-semibold text-gray-700 mb-1">Address</label>
                     <textarea
-                        name="address"
-                        value={settings.address || ''}
+                        name="shop_address"
+                        value={settings.shop_address || ''}
                         onChange={handleChange}
                         rows={4}
                         className="w-full p-2.5 bg-gray-50 border border-border-color rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all resize-none"

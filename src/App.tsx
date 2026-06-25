@@ -8,6 +8,8 @@ import Dashboard from './pages/Dashboard';
 import Reports from './pages/Reports';
 import Settings from './pages/Settings';
 
+import AllTransactions from './pages/AllTransactions';
+
 function App() {
   return (
     <HashRouter>
@@ -18,6 +20,7 @@ function App() {
           <Route path="billing" element={<Billing />} />
           <Route path="reports" element={<Reports />} />
           <Route path="settings" element={<Settings />} />
+          <Route path="transactions" element={<AllTransactions />} />
         </Route>
       </Routes>
     </HashRouter>

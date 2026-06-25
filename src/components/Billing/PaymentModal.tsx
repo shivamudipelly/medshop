@@ -48,7 +48,7 @@ export default function PaymentModal({ total, onClose, onConfirm }: PaymentModal
                         <h4 className="font-bold text-slate-800">{settings.shop_name}</h4>
                         {settings.shop_address && <p className="text-xs text-slate-500">{settings.shop_address}</p>}
                         {settings.shop_phone && <p className="text-xs text-slate-500">Ph: {settings.shop_phone}</p>}
-                        {settings.gst_number && <p className="text-xs text-slate-500">GST: {settings.gst_number}</p>}
+                        {settings.gst && <p className="text-xs text-slate-500">GST: {settings.gst}</p>}
                     </div>
                 )}
 

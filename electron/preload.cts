@@ -11,6 +11,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
     createSale: (saleData: any) => ipcRenderer.invoke('create-sale', saleData),
     getDashboardStats: () => ipcRenderer.invoke('get-dashboard-stats'),
     getRecentSales: () => ipcRenderer.invoke('get-recent-sales'),
+    getAllSales: () => ipcRenderer.invoke('get-all-sales'),
     getSalesTrend: () => ipcRenderer.invoke('get-sales-trend'),
     getSalesByDateRange: (startDate: string, endDate: string) => ipcRenderer.invoke('get-sales-by-date', startDate, endDate),
     getSettings: () => ipcRenderer.invoke('get-settings'),
@@ -20,4 +21,15 @@ contextBridge.exposeInMainWorld('electronAPI', {
     getPendingBillsCount: () => ipcRenderer.invoke('get-pending-bills-count'),
     getInventoryReport: () => ipcRenderer.invoke('get-inventory-report'),
     getProfitReport: (startDate: string, endDate: string) => ipcRenderer.invoke('get-profit-report', startDate, endDate),
+    getSaleDetails: (id: number) => ipcRenderer.invoke('get-sale-details', id),
+    updateSaleCustomer: (saleId: number, name: string, phone: string) => ipcRenderer.invoke('update-sale-customer', saleId, name, phone),
+    createBackup: () => ipcRenderer.invoke('create-backup'),
+    restoreBackup: () => ipcRenderer.invoke('restore-backup'),
+
+    // Event Listeners
+    onDataUpdate: (callback: (type: string) => void) => {
+        const subscription = (_event: any, type: string) => callback(type);
+        ipcRenderer.on('data-update', subscription);
+        return () => ipcRenderer.removeListener('data-update', subscription);
+    },
 });

@@ -6,6 +6,7 @@ import { toast } from 'sonner';
 import ShopInfo from '../components/Settings/ShopInfo';
 import TaxSettings from '../components/Settings/TaxSettings';
 import PrintSettings from '../components/Settings/PrintSettings';
+import BackupSettings from '../components/Settings/BackupSettings';
 
 export default function Settings() {
     const [activeSection, setActiveSection] = useState('shop');
@@ -39,6 +40,10 @@ export default function Settings() {
             await Promise.all(Object.entries(settings).map(([key, value]) =>
                 window.electronAPI.saveSetting(key, value as string)
             ));
+
+            // Dispatch event to update other components (Sidebar, etc.)
+            window.dispatchEvent(new Event('settings-updated'));
+
             toast.success('Settings saved successfully!');
         } catch (err) {
             console.error(err);
@@ -105,8 +110,9 @@ export default function Settings() {
                         {activeSection === 'shop' && <ShopInfo settings={settings} handleChange={handleChange} onSave={handleSave} loading={saveLoading} />}
                         {activeSection === 'billing' && <TaxSettings settings={settings} handleChange={handleChange} onSave={handleSave} loading={saveLoading} />}
                         {activeSection === 'print' && <PrintSettings settings={settings} handleChange={handleChange} onSave={handleSave} loading={saveLoading} />}
+                        {activeSection === 'backup' && <BackupSettings settings={settings} />}
 
-                        {['backup', 'security'].includes(activeSection) && (
+                        {['security'].includes(activeSection) && (
                             <div className="flex flex-col items-center justify-center h-full py-20 text-center opacity-40 select-none">
                                 <div className="p-8 bg-gray-50 rounded-full mb-6">
                                     {(() => {

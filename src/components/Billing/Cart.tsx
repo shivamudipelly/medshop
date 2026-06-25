@@ -59,8 +59,18 @@ export default function Cart({ items, onUpdateQty, onRemove, subTotal, discount,
                     <div className="flex items-center gap-2">
                         <input
                             type="number"
-                            value={discount}
-                            onChange={(e) => setDiscount(parseFloat(e.target.value) || 0)}
+                            value={discount === 0 ? '' : discount}
+                            onChange={(e) => {
+                                const val = e.target.value;
+                                if (val === '') {
+                                    setDiscount(0);
+                                    return;
+                                }
+                                const num = parseFloat(val);
+                                if (!isNaN(num) && num >= 0 && num <= 100) {
+                                    setDiscount(num);
+                                }
+                            }}
                             min="0"
                             max="100"
                             className="w-16 p-1 text-right border rounded text-sm"

@@ -17,9 +17,15 @@ export const useScanDetection = (
 
     useEffect(() => {
         const handleKeyDown = (e: KeyboardEvent) => {
+            // Check if user is typing in an input field
+            const target = e.target as HTMLElement;
+            if (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA') {
+                return;
+            }
+
             const currentTime = Date.now();
 
-            // If time between keys is too long, reset buffer (it's likely manual typing)
+            // If time between keys is too long, reset buffer
             if (currentTime - lastKeyTime.current > timeOut) {
                 buffer.current = '';
             }
@@ -33,7 +39,7 @@ export const useScanDetection = (
 
             if (e.key === 'Enter') {
                 if (buffer.current.length >= minLength) {
-                    e.preventDefault(); // Prevent form submission if inside a form
+                    e.preventDefault();
                     onScan(buffer.current);
                     buffer.current = '';
                 }

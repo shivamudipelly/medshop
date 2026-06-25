@@ -1,15 +1,41 @@
+import { useState, useEffect } from 'react';
 import { Outlet, Link, useLocation } from 'react-router-dom';
 import {
     LayoutDashboard,
     Package,
     ShoppingCart,
     FileBarChart,
-    Settings
+    Settings,
+    Store
 } from 'lucide-react';
 import { Toaster } from 'sonner';
 
 export default function Layout() {
     const location = useLocation();
+    const [shopName, setShopName] = useState('MedShop Pro');
+
+    const fetchSettings = async () => {
+        try {
+            const settings = await window.electronAPI.getSettings();
+            const nameSetting = settings.find((s: any) => s.key_name === 'shop_name');
+            if (nameSetting) {
+                setShopName(nameSetting.value);
+            }
+        } catch (error) {
+            console.error("Failed to load shop name:", error);
+        }
+    };
+
+    useEffect(() => {
+        fetchSettings();
+
+        // Listen for updates from Settings page
+        window.addEventListener('settings-updated', fetchSettings);
+
+        return () => {
+            window.removeEventListener('settings-updated', fetchSettings);
+        };
+    }, []);
 
     const navItems = [
         { icon: LayoutDashboard, label: 'Dashboard', path: '/' },
@@ -24,16 +50,11 @@ export default function Layout() {
             {/* Sidebar */}
             <aside className="w-64 bg-white border-r border-border-color flex flex-col z-20 flex-shrink-0 transition-all duration-300">
                 {/* Logo Area */}
-                <div className="p-6 border-b border-border-color">
-                    <div className="flex items-center gap-2">
-                        <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center font-bold text-white text-xl shadow-md">
-                            +
-                        </div>
-                        <div>
-                            <h1 className="text-xl font-bold tracking-tight text-gray-900">MedShop Pro</h1>
-                            <p className="text-xs text-text-secondary uppercase tracking-wider">Pharmacy System</p>
-                        </div>
+                <div className="h-16 flex items-center gap-3 px-6 border-b border-gray-100/50 shrink-0" style={{ WebkitAppRegion: 'drag' } as any}>
+                    <div className="bg-primary/10 p-2 rounded-xl">
+                        <Store className="w-5 h-5 text-primary" />
                     </div>
+                    <span className="font-bold text-lg text-gray-800 tracking-tight truncate">{shopName}</span>
                 </div>
 
                 {/* Navigation */}
@@ -66,7 +87,9 @@ export default function Layout() {
 
             {/* Main Content Area */}
             <main className="flex-1 overflow-hidden flex flex-col relative bg-bg-light">
-                <div className="flex-1 overflow-hidden">
+                {/* Drag Region for Main Content */}
+                <div className="h-10 w-full absolute top-0 left-0 z-10" style={{ WebkitAppRegion: 'drag' } as any}></div>
+                <div className="flex-1 overflow-hidden pt-6"> {/* Added padding top to account for drag region/window controls if they overlap */}
                     <Outlet />
                 </div>
             </main>

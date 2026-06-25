@@ -12,10 +12,12 @@ export default function AddBatchModal({ medicineId, medicineName, onClose, onSuc
     const [formData, setFormData] = useState({
         batch_number: '',
         quantity: '',
+        mrp: '',
         purchase_price: '',
         selling_price: '',
         expiry_date: '',
-        supplier: ''
+        supplier: '',
+        rack_location: ''
     });
 
     const [loading, setLoading] = useState(false);
@@ -31,10 +33,12 @@ export default function AddBatchModal({ medicineId, medicineName, onClose, onSuc
                 medicine_id: medicineId,
                 batch_number: formData.batch_number,
                 quantity: parseInt(formData.quantity),
+                mrp: parseFloat(formData.mrp),
                 purchase_price: parseFloat(formData.purchase_price),
                 selling_price: parseFloat(formData.selling_price),
                 expiry_date: formData.expiry_date,
-                supplier: formData.supplier || null
+                supplier: formData.supplier || null,
+                rack_location: formData.rack_location || null
             });
 
             onSuccess();
@@ -109,6 +113,23 @@ export default function AddBatchModal({ medicineId, medicineName, onClose, onSuc
                             />
                         </div>
 
+                        {/* MRP */}
+                        <div>
+                            <label className="block text-sm font-medium text-gray-700 mb-2">
+                                MRP <span className="text-red-500">*</span>
+                            </label>
+                            <input
+                                type="number"
+                                name="mrp"
+                                value={formData.mrp}
+                                onChange={handleChange}
+                                step="0.01"
+                                min="0"
+                                className="w-full px-4 py-2.5 bg-gray-50 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all outline-none"
+                                required
+                            />
+                        </div>
+
                         {/* Purchase Price */}
                         <div>
                             <label className="block text-sm font-medium text-gray-700 mb-2">
@@ -155,6 +176,20 @@ export default function AddBatchModal({ medicineId, medicineName, onClose, onSuc
                                 onChange={handleChange}
                                 className="w-full px-4 py-2.5 bg-gray-50 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all outline-none"
                                 required
+                            />
+                        </div>
+
+                        {/* Rack Location */}
+                        <div>
+                            <label className="block text-sm font-medium text-gray-700 mb-2">
+                                Rack Location
+                            </label>
+                            <input
+                                type="text"
+                                name="rack_location"
+                                value={formData.rack_location}
+                                onChange={handleChange}
+                                className="w-full px-4 py-2.5 bg-gray-50 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all outline-none"
                             />
                         </div>
 

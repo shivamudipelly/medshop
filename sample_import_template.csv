@@ -1,165 +1,165 @@
-name,generic_name,brand,manufacturer,category
-Dolo 650,Paracetamol,Dolo,Micro Labs,Tablet
-Calpol 650,Paracetamol,Calpol,GSK,Tablet
-Crocin,Paracetamol,Crocin,GSK,Tablet
-Pacimol,Paracetamol,Pacimol,Ipca,Tablet
-T98,Paracetamol,T98,Lupin,Tablet
-Azee 500,Azithromycin,Azee,Cipla,Tablet
-Azax 500,Azithromycin,Azax,Ranbaxy,Tablet
-Zithrocare,Azithromycin,Zithrocare,Mankind,Tablet
-Zady,Azithromycin,Zady,Cadila,Tablet
-Moxikind,Amoxicillin,Moxikind,Mankind,Syrup
-Novamox,Amoxicillin,Novamox,Cipla,Capsule
-Almox,Amoxicillin,Almox,Alkem,Capsule
-Clampkid,Amoxicillin+Clavulanate,Clampkid,Aristo,Syrup
-Augmentin,Amoxicillin+Clavulanate,Augmentin,GSK,Tablet
-Taxim-O,Cefixime,Taxim-O,Alkem,Tablet
-Zifi,Cefixime,Zifi,FDC,Tablet
-Mahacef,Cefixime,Mahacef,Mankind,Tablet
-Suprax,Cefixime,Suprax,Lupin,Tablet
-Ciplox,Ciprofloxacin,Ciplox,Cipla,Tablet
-Cifran,Ciprofloxacin,Cifran,Ranbaxy,Tablet
-Oflox,Ofloxacin,Oflox,Ranbaxy,Tablet
-Oflomac,Ofloxacin,Oflomac,Macleods,Tablet
-Levoflox,Levofloxacin,Levoflox,Cipla,Tablet
-Levoday,Levofloxacin,Levoday,Dr Reddy’s,Tablet
-Flagyl,Metronidazole,Flagyl,Abbott,Tablet
-Metrogyl,Metronidazole,Metrogyl,J&J,Tablet
-Tiniba,Tinidazole,Tiniba,Lupin,Tablet
-Albendazole,Albendazole,Zentel,GSK,Tablet
-Ivermectin,Ivermectin,Iverheal,Healing Pharma,Tablet
-Doxy,Doxycycline,Doxy-1,USV,Capsule
-Okacet,Cetirizine,Okacet,Cipla,Tablet
-Zyrtec,Cetirizine,Zyrtec,J&J,Tablet
-Cetzine,Cetirizine,Cetzine,Sun Pharma,Tablet
-Allegra,Fexofenadine,Allegra,Sanofi,Tablet
-Montair,Montelukast,Montair,Cipla,Tablet
-Montek LC,Montelukast+Levocetirizine,Montek LC,Sun Pharma,Tablet
-Asthalin,Salbutamol,Asthalin,Cipla,Syrup
-Duolin,Levosalbutamol+Ipratropium,Duolin,Cipla,Respules
-Budecort,Budesonide,Budecort,Cipla,Respules
-Seroflo,Salmeterol+Fluticasone,Seroflo,Cipla,Inhaler
-Pantocid,Pantoprazole,Pantocid,Sun Pharma,Tablet
-Pan 40,Pantoprazole,Pan 40,Alkem,Tablet
-Omez,Omeprazole,Omez,Dr Reddy’s,Capsule
-Razo,Rabeprazole,Razo,Dr Reddy’s,Tablet
-Esomac,Esomeprazole,Esomac,Cipla,Tablet
-Rantac,Ranitidine,Rantac,J&J,Tablet
-Digene,Antacid,Digene,Abbott,Suspension
-Gelusil,Antacid,Gelusil,Pfizer,Suspension
-Gaviscon,Sodium Alginate,Gaviscon,Reckitt,Syrup
-Cyclopam,Dicycloverine+Paracetamol,Cyclopam,Indoco,Tablet
-Buscopan,Hyoscine,Buscopan,Boehringer,Tablet
-Eldoper,Loperamide,Eldoper,Torrent,Capsule
-Econorm,Saccharomyces boulardii,Econorm,Dr Reddy’s,Capsule
-ORS,Oral Rehydration Salts,Electral,FDC,Powder
-Glycomet 500,Metformin,Glycomet,USV,Tablet
-Gluformin,Metformin,Gluformin,Abbott,Tablet
-Amaryl,Glimepiride,Amaryl,Sanofi,Tablet
-Gemer,Glimepiride+Metformin,Gemer,Sun Pharma,Tablet
-Janumet,Sitagliptin+Metformin,Janumet,MSD,Tablet
-Jardiance,Empagliflozin,Jardiance,Boehringer,Tablet
-Galvus,Vildagliptin,Galvus,Novartis,Tablet
-Teneligliptin,Teneligliptin,Teneza,Dr Reddy’s,Tablet
-Telma 40,Telmisartan,Telma,Glenmark,Tablet
-Amlong,Amlodipine,Amlong,Micro Labs,Tablet
-Aten,Atorvastatin,Aten,Zydus,Tablet
-Atorva,Atorvastatin,Atorva,Zydus,Tablet
-Rosuvas,Rosuvastatin,Rosuvas,Sun Pharma,Tablet
-Ecosprin,Aspirin,Ecosprin,USV,Tablet
-Clopitab,Clopidogrel,Clopitab,Lupin,Tablet
-Storvas,Atorvastatin,Storvas,Sun Pharma,Tablet
-Cardace,Ramipril,Cardace,Sanofi,Tablet
-Metolar,Metoprolol,Metolar,Cipla,Tablet
-Nebicard,Nebivolol,Nebicard,Torrent,Tablet
-Lasix,Furosemide,Lasix,Sanofi,Tablet
-Torsemide,Torsemide,Torsinex,Sun Pharma,Tablet
-Thyronorm,Levothyroxine,Thyronorm,Abbott,Tablet
-Eltroxin,Levothyroxine,Eltroxin,GSK,Tablet
-Shelcal,Calcium+Vitamin D,Shelcal,Torrent,Tablet
-Gemcal,Calcium,Gemcal,Alkem,Tablet
-Becosules,Vitamin B Complex,Becosules,Pfizer,Capsule
-Neurobion,Methylcobalamin+B Complex,Neurobion,Merck,Tablet
-Limcee,Vitamin C,Limcee,Abbott,Tablet
-Evion,Vitamin E,Evion,Merck,Capsule
-Zincovit,Multivitamin,Zincovit,Apex,Tablet
-Revital,Multivitamin,Revital,Sun Pharma,Capsule
-Dexorange,Iron,Ferrous+Folic,Dexorange,Franco,Syrup
-Livogen,Iron+Folic Acid,Livogen,Abbott,Tablet
-Hepamerz,L-Ornithine,Hepamerz,Win-Medicare,Sachet
-Udiliv,Ursodeoxycholic Acid,Udiliv,Abbott,Tablet
-Voveran,Diclofenac,Voveran,Novartis,Tablet
-Volini,Diclofenac Gel,Volini,Sun Pharma,Topical
-Brufen,Ibuprofen,Brufen,Abbott,Tablet
-Combiflam,Ibuprofen+Paracetamol,Combiflam,Sanofi,Tablet
-Meftal,Mephenamic Acid,Meftal,Blue Cross,Tablet
-Zerodol,Aceclofenac,Zerodol,Ipca,Tablet
-Hifenac,Aceclofenac,Hifenac,Intas,Tablet
-Myospaz,Chlorzoxazone+Paracetamol,Myospaz,Win-Medicare,Tablet
-Tramazac,Tramadol,Tramazac,Zydus,Tablet
-Ultracet,Tramadol+Paracetamol,Ultracet,J&J,Tablet
-Gabapin,Gabapentin,Gabapin,Intas,Capsule
-Pregaba,Pregabalin,Pregaba,Torrent,Capsule
-Alprax,Alprazolam,Alprax,Torrent,Tablet
-Clonotril,Clonazepam,Clonotril,Torrent,Tablet
-Stalopam,Escitalopram,Stalopam,Lupin,Tablet
-Serlift,Sertraline,Serlift,Ranbaxy,Tablet
-Prothiaden,Dosulepin,Prothiaden,Abbott,Tablet
-Oleanz,Olanzapine,Oleanz,Sun Pharma,Tablet
-Risperdal,Risperidone,Risperdal,J&J,Tablet
-Aciloc,Ranitidine,Aciloc,Cadila,Tablet
-Zifi CV,Cefixime+Clavulanate,Zifi CV,FDC,Tablet
-Candid,Clotrimazole,Candid,Glenmark,Cream
-Quadriderm,Betamethasone combo,Quadriderm,Abbott,Cream
-Betnovate,Betamethasone,Betnovate,GSK,Cream
-Panderm,Ofloxacin+Ornidazole,Panderm,Mankind,Cream
-Cloben G,Clobetasol combo,Cloben G,Sun Pharma,Cream
-Nizral,Ketoconazole,Nizral,J&J,Shampoo
-Selsun,Selenium Sulfide,Selsun,Abbott,Shampoo
-T-bact,Mupirocin,T-bact,GSK,Ointment
-Soframycin,Framycetin,Soframycin,Sanofi,Cream
-Betadine,Povidone Iodine,Betadine,Win-Medicare,Solution
-Crocin Baby,Paracetamol,Crocin Baby,GSK,Syrup
-Ibugesic,Ibuprofen,Ibugesic,Cipla,Syrup
-Alex,Dextromethorphan,Alex,Glenmark,Syrup
-Benadryl,Diphenhydramine,Benadryl,J&J,Syrup
-Ascoril,Bromhexine combo,Ascoril,Glenmark,Syrup
-Corex,Dextromethorphan,Corex,Pfizer,Syrup
-TusQ,Dextromethorphan combo,TusQ,Zuventus,Syrup
-Chericof,Chlorpheniramine combo,Chericof,Cipla,Syrup
-Nasivion,Oxymetazoline,Nasivion,Merck,Drop
-Otrivin,Xylometazoline,Otrivin,GSK,Drop
-Zerodol-P,Aceclofenac+Paracetamol,Zerodol-P,Ipca,Tablet
-Drotin,Drotaverine,Drotin,Walter Bushnell,Tablet
-Tranexa,Tranexamic Acid,Tranexa,Mankind,Tablet
-Pause,Tranexamic Acid,Pause,Abbott,Tablet
-Susten,Progesterone,Susten,Sun Pharma,Capsule
-Primolut N,Norethisterone,Primolut N,Bayer,Tablet
-Ovral L,Ethinyl Estradiol+Levonorgestrel,Ovral L,Pfizer,Tablet
-Unwanted 72,Levonorgestrel,Unwanted 72,Mankind,Tablet
-Candid-B,Clotrimazole combo,Candid-B,Glenmark,Cream
-Deriva A,Adapalene,Deriva A,Glenmark,Gel
-Retino A,Tretinoin,Retino A,J&J,Cream
-Acnestar,Benzoyl Peroxide,Acnestar,Mankind,Gel
-Sebamed Cleanser,Syndet,Sebamed,Sebamed,Facewash
-Luliconazole,Lulican,Lulican,Glenmark,Cream
-Zerotuss,Antitussive,Zerotuss,Dr Reddy’s,Syrup
-Phexin,Cefalexin,Phexin,GSK,Capsule
-Taxim,Cefotaxime,Taxim,Alkem,Injection
-Monocef,Ceftriaxone,Monocef,Aristo,Injection
-Augpen,Amoxicillin Injection,Augpen,Intas,Injection
-Dexona,Dexamethasone,Dexona,Cadila,Injection
-Lasix Inj,Furosemide,Lasix,Sanofi,Injection
-Emeset,Ondansetron,Emeset,Cipla,Injection
-Zofer,Ondansetron,Zofer,Sun Pharma,Tablet
-Domstal,Domperidone,Domstal,Torrent,Tablet
-Perinorm,Metoclopramide,Perinorm,IPCA,Tablet
-Meftal Spas,Mefenamic+Dicycloverine,Meftal Spas,Blue Cross,Tablet
-Calpol T,Paracetamol,Calpol T,GSK,Tablet
-Lariago,Chloroquine,Lariago,Ipca,Tablet
-HCQS,Hydroxychloroquine,HCQS,Ipca,Tablet
-Betacap,Propranolol,Betacap,Sun Pharma,Capsule
-Inderal,Propranolol,Inderal,Abbott,Tablet
-Zytee,Lignocaine,Zytee,Dr Reddy’s,Gel
-Smyle Mouthwash,Chlorhexidine,Smyle,Dr Reddy’s,Liquid
-Hexidine,Chlorhexidine,Hexidine,ICPA,Liquid
+name,generic_name,manufacturer,category
+Dolo 650,Paracetamol,Micro Labs,Tablet
+Calpol 650,Paracetamol,GSK,Tablet
+Crocin,Paracetamol,GSK,Tablet
+Pacimol,Paracetamol,Ipca,Tablet
+T98,Paracetamol,Lupin,Tablet
+Azee 500,Azithromycin,Cipla,Tablet
+Azax 500,Azithromycin,Ranbaxy,Tablet
+Zithrocare,Azithromycin,Mankind,Tablet
+Zady,Azithromycin,Cadila,Tablet
+Moxikind,Amoxicillin,Mankind,Syrup
+Novamox,Amoxicillin,Cipla,Capsule
+Almox,Amoxicillin,Alkem,Capsule
+Clampkid,Amoxicillin+Clavulanate,Aristo,Syrup
+Augmentin,Amoxicillin+Clavulanate,GSK,Tablet
+Taxim-O,Cefixime,Alkem,Tablet
+Zifi,Cefixime,FDC,Tablet
+Mahacef,Cefixime,Mankind,Tablet
+Suprax,Cefixime,Lupin,Tablet
+Ciplox,Ciprofloxacin,Cipla,Tablet
+Cifran,Ciprofloxacin,Ranbaxy,Tablet
+Oflox,Ofloxacin,Ranbaxy,Tablet
+Oflomac,Ofloxacin,Macleods,Tablet
+Levoflox,Levofloxacin,Cipla,Tablet
+Levoday,Levofloxacin,Dr Reddy’s,Tablet
+Flagyl,Metronidazole,Abbott,Tablet
+Metrogyl,Metronidazole,J&J,Tablet
+Tiniba,Tinidazole,Lupin,Tablet
+Albendazole,Albendazole,GSK,Tablet
+Ivermectin,Ivermectin,Healing Pharma,Tablet
+Doxy,Doxycycline,USV,Capsule
+Okacet,Cetirizine,Cipla,Tablet
+Zyrtec,Cetirizine,J&J,Tablet
+Cetzine,Cetirizine,Sun Pharma,Tablet
+Allegra,Fexofenadine,Sanofi,Tablet
+Montair,Montelukast,Cipla,Tablet
+Montek LC,Montelukast+Levocetirizine,Sun Pharma,Tablet
+Asthalin,Salbutamol,Cipla,Syrup
+Duolin,Levosalbutamol+Ipratropium,Cipla,Respules
+Budecort,Budesonide,Cipla,Respules
+Seroflo,Salmeterol+Fluticasone,Cipla,Inhaler
+Pantocid,Pantoprazole,Sun Pharma,Tablet
+Pan 40,Pantoprazole,Alkem,Tablet
+Omez,Omeprazole,Dr Reddy’s,Capsule
+Razo,Rabeprazole,Dr Reddy’s,Tablet
+Esomac,Esomeprazole,Cipla,Tablet
+Rantac,Ranitidine,J&J,Tablet
+Digene,Antacid,Abbott,Suspension
+Gelusil,Antacid,Pfizer,Suspension
+Gaviscon,Sodium Alginate,Reckitt,Syrup
+Cyclopam,Dicycloverine+Paracetamol,Indoco,Tablet
+Buscopan,Hyoscine,Boehringer,Tablet
+Eldoper,Loperamide,Torrent,Capsule
+Econorm,Saccharomyces boulardii,Dr Reddy’s,Capsule
+ORS,Oral Rehydration Salts,FDC,Powder
+Glycomet 500,Metformin,USV,Tablet
+Gluformin,Metformin,Abbott,Tablet
+Amaryl,Glimepiride,Sanofi,Tablet
+Gemer,Glimepiride+Metformin,Sun Pharma,Tablet
+Janumet,Sitagliptin+Metformin,MSD,Tablet
+Jardiance,Empagliflozin,Boehringer,Tablet
+Galvus,Vildagliptin,Novartis,Tablet
+Teneligliptin,Teneligliptin,Dr Reddy’s,Tablet
+Telma 40,Telmisartan,Glenmark,Tablet
+Amlong,Amlodipine,Micro Labs,Tablet
+Aten,Atorvastatin,Zydus,Tablet
+Atorva,Atorvastatin,Zydus,Tablet
+Rosuvas,Rosuvastatin,Sun Pharma,Tablet
+Ecosprin,Aspirin,USV,Tablet
+Clopitab,Clopidogrel,Lupin,Tablet
+Storvas,Atorvastatin,Sun Pharma,Tablet
+Cardace,Ramipril,Sanofi,Tablet
+Metolar,Metoprolol,Cipla,Tablet
+Nebicard,Nebivolol,Torrent,Tablet
+Lasix,Furosemide,Sanofi,Tablet
+Torsemide,Torsemide,Sun Pharma,Tablet
+Thyronorm,Levothyroxine,Abbott,Tablet
+Eltroxin,Levothyroxine,GSK,Tablet
+Shelcal,Calcium+Vitamin D,Torrent,Tablet
+Gemcal,Calcium,Alkem,Tablet
+Becosules,Vitamin B Complex,Pfizer,Capsule
+Neurobion,Methylcobalamin+B Complex,Merck,Tablet
+Limcee,Vitamin C,Abbott,Tablet
+Evion,Vitamin E,Merck,Capsule
+Zincovit,Multivitamin,Apex,Tablet
+Revital,Multivitamin,Sun Pharma,Capsule
+Dexorange,Iron,Dexorange,Franco,Syrup
+Livogen,Iron+Folic Acid,Abbott,Tablet
+Hepamerz,L-Ornithine,Win-Medicare,Sachet
+Udiliv,Ursodeoxycholic Acid,Abbott,Tablet
+Voveran,Diclofenac,Novartis,Tablet
+Volini,Diclofenac Gel,Sun Pharma,Topical
+Brufen,Ibuprofen,Abbott,Tablet
+Combiflam,Ibuprofen+Paracetamol,Sanofi,Tablet
+Meftal,Mephenamic Acid,Blue Cross,Tablet
+Zerodol,Aceclofenac,Ipca,Tablet
+Hifenac,Aceclofenac,Intas,Tablet
+Myospaz,Chlorzoxazone+Paracetamol,Win-Medicare,Tablet
+Tramazac,Tramadol,Zydus,Tablet
+Ultracet,Tramadol+Paracetamol,J&J,Tablet
+Gabapin,Gabapentin,Intas,Capsule
+Pregaba,Pregabalin,Torrent,Capsule
+Alprax,Alprazolam,Torrent,Tablet
+Clonotril,Clonazepam,Torrent,Tablet
+Stalopam,Escitalopram,Lupin,Tablet
+Serlift,Sertraline,Ranbaxy,Tablet
+Prothiaden,Dosulepin,Abbott,Tablet
+Oleanz,Olanzapine,Sun Pharma,Tablet
+Risperdal,Risperidone,J&J,Tablet
+Aciloc,Ranitidine,Cadila,Tablet
+Zifi CV,Cefixime+Clavulanate,FDC,Tablet
+Candid,Clotrimazole,Glenmark,Cream
+Quadriderm,Betamethasone combo,Abbott,Cream
+Betnovate,Betamethasone,GSK,Cream
+Panderm,Ofloxacin+Ornidazole,Mankind,Cream
+Cloben G,Clobetasol combo,Sun Pharma,Cream
+Nizral,Ketoconazole,J&J,Shampoo
+Selsun,Selenium Sulfide,Abbott,Shampoo
+T-bact,Mupirocin,GSK,Ointment
+Soframycin,Framycetin,Sanofi,Cream
+Betadine,Povidone Iodine,Win-Medicare,Solution
+Crocin Baby,Paracetamol,GSK,Syrup
+Ibugesic,Ibuprofen,Cipla,Syrup
+Alex,Dextromethorphan,Glenmark,Syrup
+Benadryl,Diphenhydramine,J&J,Syrup
+Ascoril,Bromhexine combo,Glenmark,Syrup
+Corex,Dextromethorphan,Pfizer,Syrup
+TusQ,Dextromethorphan combo,Zuventus,Syrup
+Chericof,Chlorpheniramine combo,Cipla,Syrup
+Nasivion,Oxymetazoline,Merck,Drop
+Otrivin,Xylometazoline,GSK,Drop
+Zerodol-P,Aceclofenac+Paracetamol,Ipca,Tablet
+Drotin,Drotaverine,Walter Bushnell,Tablet
+Tranexa,Tranexamic Acid,Mankind,Tablet
+Pause,Tranexamic Acid,Abbott,Tablet
+Susten,Progesterone,Sun Pharma,Capsule
+Primolut N,Norethisterone,Bayer,Tablet
+Ovral L,Ethinyl Estradiol+Levonorgestrel,Pfizer,Tablet
+Unwanted 72,Levonorgestrel,Mankind,Tablet
+Candid-B,Clotrimazole combo,Glenmark,Cream
+Deriva A,Adapalene,Glenmark,Gel
+Retino A,Tretinoin,J&J,Cream
+Acnestar,Benzoyl Peroxide,Mankind,Gel
+Sebamed Cleanser,Syndet,Sebamed,Facewash
+Luliconazole,Lulican,Glenmark,Cream
+Zerotuss,Antitussive,Dr Reddy’s,Syrup
+Phexin,Cefalexin,GSK,Capsule
+Taxim,Cefotaxime,Alkem,Injection
+Monocef,Ceftriaxone,Aristo,Injection
+Augpen,Amoxicillin Injection,Intas,Injection
+Dexona,Dexamethasone,Cadila,Injection
+Lasix Inj,Furosemide,Sanofi,Injection
+Emeset,Ondansetron,Cipla,Injection
+Zofer,Ondansetron,Sun Pharma,Tablet
+Domstal,Domperidone,Torrent,Tablet
+Perinorm,Metoclopramide,IPCA,Tablet
+Meftal Spas,Mefenamic+Dicycloverine,Blue Cross,Tablet
+Calpol T,Paracetamol,GSK,Tablet
+Lariago,Chloroquine,Ipca,Tablet
+HCQS,Hydroxychloroquine,Ipca,Tablet
+Betacap,Propranolol,Sun Pharma,Capsule
+Inderal,Propranolol,Abbott,Tablet
+Zytee,Lignocaine,Dr Reddy’s,Gel
+Smyle Mouthwash,Chlorhexidine,Dr Reddy’s,Liquid
+Hexidine,Chlorhexidine,ICPA,Liquid

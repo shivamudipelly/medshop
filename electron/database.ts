@@ -65,8 +65,8 @@ async function createTables() {
   const connection = await pool.getConnection();
   try {
     await connection.query(`CREATE TABLE IF NOT EXISTS medicines (id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(255) NOT NULL, generic_name VARCHAR(255), manufacturer VARCHAR(100), category VARCHAR(50), created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, UNIQUE KEY unique_medicine (name, manufacturer))`);
-    await connection.query(`CREATE TABLE IF NOT EXISTS batches (id INT AUTO_INCREMENT PRIMARY KEY, medicine_id INT NOT NULL, batch_number VARCHAR(50) NOT NULL, barcode VARCHAR(255), expiry_date DATE NOT NULL, quantity INT DEFAULT 0, mrp DECIMAL(10, 2), purchase_price DECIMAL(10, 2), selling_price DECIMAL(10, 2), rack_location VARCHAR(50), created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, FOREIGN KEY (medicine_id) REFERENCES medicines(id) ON DELETE CASCADE)`);
-    await connection.query(`CREATE TABLE IF NOT EXISTS customers (id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(100) NOT NULL, phone VARCHAR(20), email VARCHAR(100), address TEXT, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP)`);
+    await connection.query(`CREATE TABLE IF NOT EXISTS batches (id INT AUTO_INCREMENT PRIMARY KEY, medicine_id INT NOT NULL, batch_number VARCHAR(50) NOT NULL, expiry_date DATE NOT NULL, quantity INT DEFAULT 0, mrp DECIMAL(10, 2), purchase_price DECIMAL(10, 2), selling_price DECIMAL(10, 2), rack_location VARCHAR(50), supplier VARCHAR(100), created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, FOREIGN KEY (medicine_id) REFERENCES medicines(id) ON DELETE CASCADE)`);
+    await connection.query(`CREATE TABLE IF NOT EXISTS customers (id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(100) NOT NULL, phone VARCHAR(20), created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP)`);
     await connection.query(`CREATE TABLE IF NOT EXISTS sales (id INT AUTO_INCREMENT PRIMARY KEY, customer_id INT, total_amount DECIMAL(10, 2) NOT NULL, discount DECIMAL(10, 2) DEFAULT 0, tax DECIMAL(10, 2) DEFAULT 0, payment_mode VARCHAR(20) DEFAULT 'CASH', status VARCHAR(20) DEFAULT 'COMPLETED', sale_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP, FOREIGN KEY (customer_id) REFERENCES customers(id))`);
     await connection.query(`CREATE TABLE IF NOT EXISTS sale_items (id INT AUTO_INCREMENT PRIMARY KEY, sale_id INT NOT NULL, batch_id INT NOT NULL, quantity INT NOT NULL, price_per_unit DECIMAL(10, 2) NOT NULL, total_price DECIMAL(10, 2) NOT NULL, FOREIGN KEY (sale_id) REFERENCES sales(id) ON DELETE CASCADE, FOREIGN KEY (batch_id) REFERENCES batches(id))`);
     await connection.query(`CREATE TABLE IF NOT EXISTS settings (id INT AUTO_INCREMENT PRIMARY KEY, key_name VARCHAR(255) UNIQUE NOT NULL, value TEXT, updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP)`);
@@ -74,29 +74,43 @@ async function createTables() {
 
     // Migrations
     try {
-      const [bCols]: any = await connection.query("SHOW COLUMNS FROM batches LIKE 'barcode'");
-      if (bCols.length === 0) await connection.query("ALTER TABLE batches ADD COLUMN barcode VARCHAR(255) AFTER batch_number");
+      // ... (existing migrations)
 
-      const [sCols]: any = await connection.query("SHOW COLUMNS FROM sales LIKE 'status'");
-      if (sCols.length === 0) await connection.query("ALTER TABLE sales ADD COLUMN status VARCHAR(20) DEFAULT 'COMPLETED' AFTER payment_mode");
-
-      // Add UNIQUE constraint to medicines table to prevent duplicates
-      const [indexes]: any = await connection.query("SHOW INDEXES FROM medicines WHERE Key_name = 'unique_medicine'");
-      if (indexes.length === 0) {
-        console.log('Adding UNIQUE constraint to medicines table...');
-        await connection.query("ALTER TABLE medicines ADD UNIQUE KEY unique_medicine (name, manufacturer)");
-        console.log('UNIQUE constraint added successfully');
+      // Add supplier column to batches if missing
+      const [batchCols]: any = await connection.query("SHOW COLUMNS FROM batches LIKE 'supplier'");
+      if (batchCols.length === 0) {
+        console.log('Adding supplier column to batches table...');
+        await connection.query("ALTER TABLE batches ADD COLUMN supplier VARCHAR(100) AFTER rack_location");
+        console.log('Supplier column added successfully');
       }
 
-      // Drop brand column if it exists
-      const [brandCol]: any = await connection.query("SHOW COLUMNS FROM medicines LIKE 'brand'");
-      if (brandCol.length > 0) {
-        console.log('Dropping unused brand column from medicines table...');
-        await connection.query("ALTER TABLE medicines DROP COLUMN brand");
-        console.log('Brand column dropped successfully');
+      // Drop email and address from customers if they exist
+      const [custCols]: any = await connection.query("SHOW COLUMNS FROM customers");
+      const custColNames = custCols.map((c: any) => c.Field);
+
+      if (custColNames.includes('email')) {
+        console.log('Dropping unused email column from customers table...');
+        await connection.query("ALTER TABLE customers DROP COLUMN email");
+      }
+      if (custColNames.includes('address')) {
+        console.log('Dropping unused address column from customers table...');
+        await connection.query("ALTER TABLE customers DROP COLUMN address");
       }
 
-    } catch (e) { console.warn("Migration warning:", e); }
+    } catch (e) {
+      console.warn("Migration warning:", e);
+    }
+
+    // CLEANUP: Remove generic keys in favor of prefixed ones
+    const obsoleteKeys = ['address', 'phone', 'email', 'currency'];
+    if (obsoleteKeys.length > 0) {
+      const placeholders = obsoleteKeys.map(() => '?').join(',');
+      await connection.query(
+        `DELETE FROM settings WHERE key_name IN (${placeholders})`,
+        obsoleteKeys
+      );
+      console.log('Database cleanup: Removed obsolete generic settings keys.');
+    }
 
     // Initialize default settings if table is empty
     try {
@@ -107,16 +121,16 @@ async function createTables() {
           { key: 'shop_name', value: 'MedShop Pro' },
           { key: 'shop_address', value: '' },
           { key: 'shop_phone', value: '' },
-          { key: 'shop_email', value: '' },
-          { key: 'gst_number', value: '' },
+          { key: 'gst', value: '' },
           { key: 'tax_rate', value: '5' },
-          { key: 'currency', value: 'INR' },
+          // currency removed
           { key: 'print_header', value: 'Thank you for your purchase!' },
           { key: 'print_footer', value: 'Visit again!' }
         ];
 
+        // Clean insert
         for (const setting of defaultSettings) {
-          await connection.query('INSERT INTO settings (key_name, value) VALUES (?, ?)', [setting.key, setting.value]);
+          await connection.query('INSERT IGNORE INTO settings (key_name, value) VALUES (?, ?)', [setting.key, setting.value]);
         }
         console.log('Default settings initialized successfully');
       }
@@ -140,6 +154,7 @@ export async function getMedicines() {
     COALESCE(SUM(b.quantity), 0) as total_stock,
     MIN(b.selling_price) as min_price,
     MAX(b.selling_price) as max_price,
+    MAX(b.mrp) as mrp,
     MIN(b.expiry_date) as nearest_expiry,
     GROUP_CONCAT(DISTINCT b.rack_location) as locations
     FROM medicines m
@@ -177,7 +192,20 @@ export async function deleteMedicine(id: number) {
 
 export async function addBatch(data: any) {
   if (!pool) throw new Error('DB not initialized');
-  const [result] = await pool.query('INSERT INTO batches (medicine_id, batch_number, expiry_date, quantity, mrp, purchase_price, selling_price, rack_location) VALUES (?, ?, ?, ?, ?, ?, ?, ?)', [data.medicine_id, data.batch_number, data.expiry_date, data.quantity, data.mrp, data.purchase_price, data.selling_price, data.rack_location]);
+  const [result] = await pool.query(
+    'INSERT INTO batches (medicine_id, batch_number, expiry_date, quantity, mrp, purchase_price, selling_price, rack_location, supplier) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
+    [
+      data.medicine_id,
+      data.batch_number,
+      data.expiry_date,
+      data.quantity,
+      data.mrp,
+      data.purchase_price,
+      data.selling_price,
+      data.rack_location || null,
+      data.supplier || null
+    ]
+  );
   return result;
 }
 
@@ -242,7 +270,13 @@ export async function getDashboardStats() {
 
 export async function getRecentSales() {
   if (!pool) throw new Error('DB not initialized');
-  const [rows] = await pool.query(`SELECT s.id, s.total_amount, s.sale_date, s.status, c.name as customer_name, COUNT(si.id) as item_count FROM sales s LEFT JOIN sale_items si ON s.id = si.sale_id LEFT JOIN customers c ON s.customer_id = c.id GROUP BY s.id ORDER BY s.sale_date DESC LIMIT 50`);
+  const [rows] = await pool.query(`SELECT s.id, s.total_amount, s.sale_date, s.status, s.payment_mode, c.name as customer_name, COUNT(si.id) as item_count FROM sales s LEFT JOIN sale_items si ON s.id = si.sale_id LEFT JOIN customers c ON s.customer_id = c.id GROUP BY s.id ORDER BY s.sale_date DESC LIMIT 50`);
+  return rows;
+}
+
+export async function getAllSales() {
+  if (!pool) throw new Error('DB not initialized');
+  const [rows] = await pool.query(`SELECT s.id, s.total_amount, s.sale_date, s.status, s.payment_mode, c.name as customer_name, COUNT(si.id) as item_count FROM sales s LEFT JOIN sale_items si ON s.id = si.sale_id LEFT JOIN customers c ON s.customer_id = c.id GROUP BY s.id ORDER BY s.sale_date DESC`);
   return rows;
 }
 
@@ -347,7 +381,7 @@ export async function getProfitReport(startDate: string, endDate: string) {
   const [trendRows]: any = await pool.query(`
         SELECT 
             DATE(s.sale_date) as date,
-            COALESCE(SUM(si.total_price - (si.quantity * b.purchase_price)), 0) as profit
+            COALESCE(SUM(si.total_price - (si.quantity * b.purchase_price)), 0) as total
         FROM sales s
         JOIN sale_items si ON s.id = si.sale_id
         JOIN batches b ON si.batch_id = b.id
@@ -360,4 +394,175 @@ export async function getProfitReport(startDate: string, endDate: string) {
     summary: profitRows[0],
     trend: trendRows
   };
+}
+
+export async function getSaleDetails(saleId: number) {
+  if (!pool) throw new Error('DB not initialized');
+
+  console.log(`[DB] Fetching details for sale ${saleId}`);
+
+  // get sale and customer info
+  const [saleRows]: any = await pool.query(`
+    SELECT s.id, s.total_amount, s.discount, s.tax, s.payment_mode, s.status, s.sale_date,
+           c.name as customer_name, c.phone as customer_phone
+    FROM sales s
+    LEFT JOIN customers c ON s.customer_id = c.id
+    WHERE s.id = ?
+  `, [saleId]);
+
+  if (saleRows.length === 0) {
+    console.log(`[DB] No sale found for id ${saleId}`);
+    return null;
+  }
+
+  // get items
+  const [itemRows]: any = await pool.query(`
+    SELECT si.id, si.quantity, si.price_per_unit, si.total_price,
+           m.name as medicine_name, b.batch_number, b.expiry_date
+    FROM sale_items si
+    JOIN batches b ON si.batch_id = b.id
+    JOIN medicines m ON b.medicine_id = m.id
+    WHERE si.sale_id = ?
+  `, [saleId]);
+
+  console.log(`[DB] Found ${itemRows.length} items for sale ${saleId}`);
+
+  return {
+    ...saleRows[0],
+    items: itemRows
+  };
+}
+// Update sale customer details
+export async function updateSaleCustomer(saleId: number, name: string, phone: string) {
+  if (!pool) throw new Error('DB not initialized');
+
+  const connection = await pool.getConnection();
+  try {
+    await connection.beginTransaction();
+
+    let targetCustomerId = null;
+
+    // Logic: Find EXACT match for Name + Phone, or Create New.
+    console.log(`[DB] updateSaleCustomer v2: Searching for exact match '${name}' / '${phone}'`);
+
+    // Treat empty phone and null phone as same for comparison if needed, but strict string matching is safer for now.
+    const searchPhone = phone || '';
+
+    const [existingRows]: any = await connection.query(
+      'SELECT id FROM customers WHERE name = ? AND (phone = ? OR (phone IS NULL AND ? = \'\'))',
+      [name, searchPhone, searchPhone]
+    );
+
+    if (existingRows.length > 0) {
+      targetCustomerId = existingRows[0].id;
+      console.log(`[DB] Found exact existing customer ${targetCustomerId}. Linking sale.`);
+    } else {
+      console.log(`[DB] No exact match. Creating new customer record for "${name}" / "${searchPhone}"`);
+      const [res]: any = await connection.query('INSERT INTO customers (name, phone) VALUES (?, ?)', [name, searchPhone]);
+      targetCustomerId = res.insertId;
+    }
+
+    // Link the sale to this customer
+    await connection.query('UPDATE sales SET customer_id = ? WHERE id = ?', [targetCustomerId, saleId]);
+
+    await connection.commit();
+    return { success: true };
+  } catch (error) {
+    await connection.rollback();
+    throw error;
+  } finally {
+    connection.release();
+  }
+}
+
+// --- Backup & Restore ---
+
+export async function createBackup() {
+  if (!pool) throw new Error('DB not initialized');
+  console.log('[Backup] Starting full database backup...');
+
+  try {
+    const [medicines]: any = await pool.query('SELECT * FROM medicines');
+    const [batches]: any = await pool.query('SELECT * FROM batches');
+    const [customers]: any = await pool.query('SELECT * FROM customers');
+    const [sales]: any = await pool.query('SELECT * FROM sales');
+    const [saleItems]: any = await pool.query('SELECT * FROM sale_items');
+    const [settings]: any = await pool.query('SELECT * FROM settings');
+    const [users]: any = await pool.query('SELECT * FROM users');
+
+    const backupData = {
+      version: 1,
+      timestamp: new Date().toISOString(),
+      data: {
+        medicines,
+        batches,
+        customers,
+        sales,
+        sale_items: saleItems,
+        settings,
+        users
+      }
+    };
+
+    console.log('[Backup] Backup data prepared successfully.');
+    return backupData;
+  } catch (error) {
+    console.error('[Backup] Failed to create backup:', error);
+    throw error;
+  }
+}
+
+export async function restoreBackup(backupData: any) {
+  if (!pool) throw new Error('DB not initialized');
+  console.log('[Restore] Starting database restore...');
+
+  if (!backupData || !backupData.data) {
+    throw new Error('Invalid backup file format');
+  }
+
+  const connection = await pool.getConnection();
+  try {
+    await connection.beginTransaction();
+    await connection.query('SET FOREIGN_KEY_CHECKS = 0');
+
+    // Truncate all tables
+    const tables = ['sale_items', 'sales', 'batches', 'medicines', 'customers', 'settings', 'users'];
+    for (const table of tables) {
+      await connection.query(`TRUNCATE TABLE ${table}`);
+    }
+
+    // Insert Data
+    const { medicines, batches, customers, sales, sale_items, settings, users } = backupData.data;
+
+    const insertChunk = async (table: string, rows: any[]) => {
+      if (!rows || rows.length === 0) return;
+      const keys = Object.keys(rows[0]);
+      const placeholders = keys.map(() => '?').join(',');
+      const sql = `INSERT INTO ${table} (${keys.join(',')}) VALUES (${placeholders})`;
+
+      for (const row of rows) {
+        // Convert date strings back to Date objects if necessary or let MySQL handle it
+        await connection.query(sql, Object.values(row));
+      }
+    };
+
+    await insertChunk('users', users);
+    await insertChunk('settings', settings);
+    await insertChunk('customers', customers);
+    await insertChunk('medicines', medicines);
+    await insertChunk('batches', batches);
+    await insertChunk('sales', sales);
+    await insertChunk('sale_items', sale_items);
+
+    await connection.query('SET FOREIGN_KEY_CHECKS = 1');
+    await connection.commit();
+    console.log('[Restore] Database restored successfully.');
+    return { success: true };
+  } catch (error) {
+    await connection.rollback();
+    console.error('[Restore] Failed to restore database:', error);
+    throw error;
+  } finally {
+    connection.release();
+  }
 }

@@ -20,6 +20,9 @@ declare global {
             getPendingBillsCount: () => Promise<any>;
             getInventoryReport: () => Promise<any>;
             getProfitReport: (startDate: string, endDate: string) => Promise<any>;
+            createBackup: () => Promise<any>;
+            restoreBackup: () => Promise<any>;
+            onDataUpdate: (callback: (type: string) => void) => () => void;
         };
     }
 }
